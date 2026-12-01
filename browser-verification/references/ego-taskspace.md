@@ -11,13 +11,17 @@
 
 ## 选择或复用工作区
 
+先根据用户要求选择使用已有工作区或新建工作区测试；无法确定时询问。使用已有工作区时先核对实际 Space、页面和控制权；操作用户拥有或已接管的 Space 须明确获得针对该 Space 的授权，并遵守工具的控制权限制。已有空间不得擅自关闭或改导航。已有空间已绑定 Profile，不为复用空间重复要求选择 Profile。
+
 ### 同一目标的后续操作
 
 继续使用原 TaskSpace ID 和已有 Page label。先调用 `task.pages()` / `task.tabs()` 查看当前页和 URL，再恢复操作；不要新建 Space 来“续聊”，也不要假设旧 JavaScript 变量仍存在。
 
-### 用户明确指定了 Profile 的新工作区
+### 使用 Chrome 账号的新工作区
 
-只在用户明确说出要用的 Profile 后，按当前指南调用 `profiles()`，用返回的 Profile `id` 创建新空间：
+新建空间使用用户已有 Chrome 账号对应、已导入 EGO Lite 的 Profile。Chrome 账号或其对应的 EGO Profile 不明确时先询问，不通过试错挑选账号；没有对应 Profile 时，先说明导入范围并取得用户确认，再依据当前工具指南导入指定 Chrome 用户资料，不使用清除已有资料的选项。导入是一次迁移，并非与 Chrome 持续同步，也不保证目标网站登录有效。
+
+确认对应 Profile 后，按当前指南查找其准确 `id`，例如：
 
 ```js
 const available = await profiles();
@@ -33,10 +37,9 @@ const page = task.page("p1");
 
 示例中的 Profile 名称是占位符，必须替换成用户明确指定的名称；不能把某个 Profile、当前默认 Profile 或账号名称写死为所有用户的选择。`profileId` 只在创建新空间时生效。创建后核对 `listTaskSpaces()`（若当前版本提供 `profileId`）和页面上可见的账号/组织。
 
-### Profile 未指定
+### 账号或 Profile 未确认
 
-- 对不依赖登录的公开页面，可使用 EGO Lite 当前默认创建方式。
-- 对依赖用户已有登录态的任务，询问要使用哪个 Profile，再建 Space；不要自行调用 `profiles()` 来替用户挑选。
+- 新建工作区时，先确认应复用哪个 Chrome 账号及其对应的 EGO Profile，再建 Space；不要自行挑选或尝试其他 Profile。
 - 页面若出现登录提示，停止该页面的业务操作。若用户愿意登录，使用 `task.handOff()` 把当前 Space 交给用户；用户在这个 Space 登录并确认后，再通过 `takeOverTaskSpace(spaceId)` 恢复并重新检查页面。
 
 ## 账号与会话验证
@@ -55,8 +58,7 @@ const page = task.page("p1");
 
 ## 完成与保留
 
-- 任务已完成且用户无需继续查看页面时，按当前指南结束 TaskSpace。
-- 用户要留在页面上继续使用、审阅结果或接管时，只保留必要的 Page/Space。
+- 任务完成后保留新建或已有的 Space 和页面，供用户继续查看；不自动关闭，只有用户明确要求时才按当前指南关闭。
 - `task.finish()` 不用于等待用户完成登录、验证码、权限提示或其他 handoff 步骤；此时停手并等待用户确认。
 
 ## 官方参考
