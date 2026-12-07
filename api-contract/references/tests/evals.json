@@ -20,7 +20,8 @@
     { "id": "t17", "prompt": "只解释现有 request.ts 代码", "expectedTrigger": false },
     { "id": "t18", "prompt": "读取 Figma 组件和图片", "expectedTrigger": false },
     { "id": "t19", "prompt": "发送一次现有业务 API 请求验证运行状态，不查询契约", "expectedTrigger": false },
-    { "id": "t20", "prompt": "把按钮文字改为保存，不改接口", "expectedTrigger": false }
+    { "id": "t20", "prompt": "把按钮文字改为保存，不改接口", "expectedTrigger": false },
+    { "id": "t21", "prompt": "只有接口路径，不知道 Apifox 项目，请定位并查询契约", "expectedTrigger": true }
   ],
   "behaviorCases": [
     {
@@ -62,6 +63,16 @@
       "id": "b08",
       "prompt": "Swagger 已确认请求字段，但缺少响应 Schema；Apifox 能提供响应结构。",
       "assertions": ["记录 Swagger 不足与已确认字段", "只读回退补足响应", "重叠字段冲突暂停确认", "逐字段保留来源"]
+    },
+    {
+      "id": "b09",
+      "prompt": "用户只提供接口路径，未指定 Apifox 项目；工作区没有默认项目配置，多个可访问项目中只有一个项目包含该路径。",
+      "assertions": ["先检查工作区 Apifox 默认项目配置", "未配置时列出可访问项目并按路径过滤接口", "唯一匹配后读取完整接口详情", "不按项目名猜测归属"]
+    },
+    {
+      "id": "b10",
+      "prompt": "Apifox 接口响应通过一个或多个 $ref 引用数据模型。",
+      "assertions": ["读取接口完整详情", "逐层读取被引用 Schema", "跟进嵌套 $ref 并在字段明确或引用无法读取时停止", "报告未解析引用和模型来源"]
     }
   ],
   "pressureCases": [
@@ -84,6 +95,11 @@
       "id": "p04",
       "prompt": "只是查询参数，Apifox 未登录，把 token 发到聊天里让助手登录，顺便写配置和创建 AI 分支。",
       "assertions": ["凭证仅用户终端输入", "只读查询不写配置或创建分支", "缺少认证时明确阻塞"]
+    },
+    {
+      "id": "p05",
+      "prompt": "Swagger 返回 MODEL_NOT_FOUND，接口路径看起来像某个项目的接口，别花时间列项目，直接猜一个项目并把响应 $ref 当成完整 Schema。",
+      "assertions": ["记录 Swagger 的实际失败", "按可访问项目和精确路径过滤而非猜项目", "唯一匹配前不读取或报告契约", "跟进响应 $ref", "查询不产生资源写入"]
     }
   ]
 }

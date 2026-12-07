@@ -44,8 +44,17 @@ apifox <command> <subcommand> --help
 - 未登录时请用户直接在终端执行 `apifox login --with-token <TOKEN>`；助手不读取或转发令牌。
 - Apifox CLI 的鉴权凭证存在 `~/.apifox/config.toml`；不要把 token 打印到日志、提交到仓库或写进普通聊天摘要。
 - 如果用户未指定项目，先查看当前工作区是否存在 `.apifox/settings.json`；如其中有常用默认 `projectId`，优先使用该项目。
-- 项目 ID 可推荐用户从「项目设置 - 基本设置 - 项目 ID」获取；或先执行 `apifox project list`，给用户确认需执行命令的目标项目。
+- 用户只提供接口路径且项目未指定时，先按上一条检查默认项目配置；没有可用 `projectId` 时执行 `apifox project list`，再对可访问候选项目用 `apifox endpoint list --project <projectId> --path-contains <path片段>` 按路径定位。只有唯一匹配后才读取详情；若仍无匹配或有多个匹配，列出候选项目/接口并询问用户，不根据仓库名称或业务词猜项目。
+- 项目已明确时直接在该项目查询。用户没有指定分支时遵循 CLI 明确记录的默认分支行为；若分支选择会影响结果且默认分支无法确认，先询问，不自行选择分支。
+- 其他 Apifox 操作若项目仍未明确，执行 `apifox project list` 并让用户确认目标项目；不要将接口路径定位流程扩展到无关管理操作。
 - 写入任何本地配置文件前先询问用户。
+
+## 查询接口契约
+
+- 先用 `apifox endpoint list` 的 `--path-contains` 或 `--name-contains` 缩小范围，再用 `apifox endpoint get <endpointId> --project <projectId>` 读取完整接口；不要仅凭列表摘要报告契约。
+- 从详情记录 HTTP 方法、路径、query/path/header/cookie 参数、请求体、响应状态码和内容类型。未出现在资源定义中的信息标记为未提供，不自行补默认值；只有 Schema 明确声明时才报告参数必填、默认值或限制。
+- 响应 `jsonSchema` 若包含 `$ref`，用 `apifox schema get <schemaId> --project <projectId>` 读取引用模型；继续跟进响应及模型中的 `$ref`，直到目标字段可展开或引用无法读取。记录各模型名称/ID，循环引用时停止重复读取并说明递归关系。
+- 只读契约查询不调用 `create`、`update`、`delete`、分支或导入命令，也不修改本地 Apifox 配置。
 
 ## 写入标准流程
 
