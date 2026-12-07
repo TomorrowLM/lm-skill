@@ -51,4 +51,4 @@ user-invocable: true
 - “字段差不多”“直接以 Apifox 为准”不能消除来源冲突；确认采用来源前不得继续依赖冲突字段实现。
 - 不索取、记录或回传 token、Cookie、凭证文件内容。登录、权限和危险操作规则以 Apifox 子流程为准。
 
-评测见 [references/tests/evals.json](references/tests/evals.json)。
+ 评测见 [tests/evals.json](tests/evals.json)。

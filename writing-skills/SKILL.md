@@ -67,7 +67,7 @@ skill-name/
 - `name` + `description`：始终在上下文中，决定是否触发。
 - `SKILL.md` body：触发时加载，只保留控制逻辑。
 - `references`：按需读取，承载长示例、完整工作流、背景、模板。
-- 技能测试文件放 `references/tests/`，不要散落在技能根目录。
+ - 技能测试文件放 `tests/`，不要散落在技能根目录。
 
 ### 按红-绿-重构编写
 
@@ -163,8 +163,8 @@ HARD-GATE 必须显式列出用户最可能说的绕过借口，并声明无效�
 
 ### 测试用例文件门禁
 
-- 每次创建或修改技能时，必须新增或更新该技能的 `references/tests/` 测试用例文件；不能只在对话中临时编写用例。
-- 默认使用 `references/tests/evals.json`，也可以按用途拆成多个 JSON 文件；文件至少覆盖适用的触发、行为和压力场景，并为每条用例提供稳定的 `id`、输入和期望行为。
+ - 每次创建或修改技能时，必须新增或更新该技能的 `tests/` 测试用例文件；不能只在对话中临时编写用例。
+ - 默认使用 `tests/evals.json`，也可以按用途拆成多个 JSON 文件；文件至少覆盖适用的触发、行为和压力场景，并为每条用例提供稳定的 `id`、输入和期望行为。
 - 测试结果必须引用用例 `id`；临时提示词、代理口头报告和旧测试日志不能替代可复用的测试用例文件。
 
 ### 命中率测试流程
@@ -223,7 +223,7 @@ HARD-GATE 必须显式列出用户最可能说的绕过借口，并声明无效�
 
 需要定量对比时：每条用例并行启动两个相互隔离的智能体运行（可用 subagent 实现），一个加载技能，一个不加载，比较带技能与基线差异。完整流程、评估 JSON 格式、断言写法见 `references/methodology/quantitative-evaluation.md`；设计压力场景和堵漏洞见 `references/methodology/testing-skills-with-subagents.md`。
 
-本技能自身的触发与压力测试用例见 `references/tests/evals.json`。
+ 本技能自身的触发与压力测试用例见 `tests/evals.json`。
 
 ## 迭代
 
