@@ -59,8 +59,8 @@ user-invocable: true
 skill-name/
 ├── SKILL.md              # 入口：触发条件、流程、红线、引用条件
 ├── references/           # 按需加载的展开说明
-│   └── tests/            # 压力测试、学术测试和触发测试
 ├── scripts/              # 可执行脚本
+├── tests/                # 压力测试、学术测试和触发测试
 └── assets/               # 产出物模板
 ```
 
