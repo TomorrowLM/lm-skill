@@ -10,7 +10,7 @@ user-invocable: true
 
 # Visual Workflow
 
-统一处理视觉材料驱动的技术方案、界面实现和视觉验证。只承载视觉领域规则；页面生命周期由 `page-development-workflow` 管理，浏览器采集由 `browser-verification` 管理。
+ 统一处理视觉材料驱动的技术方案、界面实现和视觉验证。只承载视觉领域规则；浏览器采集由 `browser-verification` 管理。
 
 ## 模式选择
 

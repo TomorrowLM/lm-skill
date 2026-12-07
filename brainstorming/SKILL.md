@@ -78,7 +78,7 @@ digraph brainstorming {
 }
 ```
 
-**终止状态是头脑风暴完成。** 不要调用 frontend-design、mcp-builder 或任何其他实现技能。
+ **终止状态是头脑风暴完成。** 不要调用任何实现技能。
 
 ## 流程详述
 

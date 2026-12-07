@@ -38,5 +38,4 @@ description: >-
 - 安装、升级或命令不可用：通过 `ego-browser skill` 输出中的 `references/install.md`，再读对应系统说明
 - 清理 Cookie、缓存或站点存储：通过 EGO Lite `ego-browser` 技能的 `references/clearing-state.md`；默认不要清理任何状态
 - Figma 或设计稿视觉差异判定：使用 `visual-workflow` 的 verification 模式；本技能负责 EGO Lite 页面证据
-- 页面开发 Phase 5：遵循 `page-development-workflow` 的验收范围，并使用本技能执行实际页面检查
 
