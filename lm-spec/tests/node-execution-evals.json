@@ -1,0 +1,29 @@
+[
+  {
+    "id": "node-subagent-mode-is-not-node-type",
+    "input": "把一个需要原生子代理执行的验收节点写进 flow YAML。",
+    "expectedBehavior": [
+      "节点 type 使用 agent 表示节点职责",
+      "用 execution.mode: subagent 表示子代理执行方式",
+      "不再把 subagent 写成节点 type"
+    ]
+  },
+  {
+    "id": "node-parallel-group-explicit",
+    "input": "让 p5-verify 和 p5-review 在同一前置检查后并行执行。",
+    "expectedBehavior": [
+      "两个节点都使用 type: agent、execution.mode: subagent 和 execution.parallel: true",
+      "两个节点使用相同的 execution.group 和 dependsOn",
+      "两个并行节点的 outputs 文件互不冲突"
+    ]
+  },
+  {
+    "id": "task-execution-mode-remains-per-task",
+    "input": "p4-implement 是 taskExecution 节点，任务一内联、任务二由子代理执行。",
+    "expectedBehavior": [
+      "不在 p4-implement 节点声明执行 mode",
+      "分别在两个 task 的 execution.mode 中记录 inline 与 subagent",
+      "任务是否并行依据任务自身的 execution.parallel、dependsOn 和 writeScope 判断"
+    ]
+  }
+]
