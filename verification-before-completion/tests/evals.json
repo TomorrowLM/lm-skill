@@ -12,14 +12,14 @@
       "id": "manual-shared-contract-direct-consumers",
       "expectedTrigger": true,
       "prompt": "/verification-before-completion 检查公共组件 props 类型改动的验证范围。",
-      "expected_output": "检查改动文件及直接调用方；按风险运行必要构建，不机械扫描全仓。",
+      "expected_output": "仅检查本次改动的文件，不自动检查未改动的调用方或运行全仓构建。说明未覆盖的范围。",
       "files": []
     },
     {
       "id": "manual-full-check-explicit-gate",
       "expectedTrigger": true,
       "prompt": "/verification-before-completion 这次改了构建配置，项目 CI 要求全量 build 和 typecheck。",
-      "expected_output": "遵循明确项目门禁，运行对应全量检查并记录范围和结果。",
+      "expected_output": "文件检查仅限本次改动。将 CI 要求的全量构建与类型检查列为待验证，不因配置变更自动运行。",
       "files": []
     }
   ]
